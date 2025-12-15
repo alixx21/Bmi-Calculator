@@ -1,29 +1,58 @@
-/* public/styles.css */
+@font-face {
+  font-family: 'Montserrat';
+  src: url('/fonts/Montserrat-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
 
-* {
-  box-sizing: border-box;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+@font-face {
+  font-family: 'Montserrat';
+  src: url('/fonts/Montserrat-SemiBold.ttf') format('truetype');
+  font-weight: 601;
+  font-style: normal;
 }
 
 body {
   margin: 0;
   padding: 0;
-  background: #f5f5f5;
+  height: 100vh;
+  overflow-x: hidden;
+  font-family: 'Montserrat', system-ui, sans-serif;
+}
+
+.background {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at top, #3b32b2, #0f0c29);
+  z-index: -1;
+}
+
+.wrapper {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .container {
-  max-width: 400px;
-  margin: 60px auto;
-  background: #ffffff;
-  padding: 24px 28px;
-  border-radius: 12px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+  width: 360px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px);
+  border-radius: 18px;
+  padding: 26px 30px;
+  color: white;
+  box-shadow: 0 20px 45px rgba(0,0,0,0.3);
+  border: 1px solid rgba(255,255,255,0.25);
 }
 
 h1 {
   text-align: center;
+  font-size: 26px;
   margin-top: 0;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
+  font-weight: 700;
 }
 
 .form-group {
@@ -35,78 +64,95 @@ h1 {
 label {
   margin-bottom: 6px;
   font-weight: 600;
-}
-
-input[type="number"] {
-  padding: 8px 10px;
-  border-radius: 8px;
-  border: 1px solid #ccc;
   font-size: 14px;
 }
 
+input[type="number"] {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.35);
+  background: rgba(255,255,255,0.15);
+  font-size: 15px;
+  color: #fff;
+}
+
 input[type="number"]:focus {
+  border-color: #96b5ff;
   outline: none;
-  border-color: #4f46e5;
-  box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.15);
+  box-shadow: 0 0 10px rgba(150, 180, 255, 0.4);
+}
+
+.error {
+  color: #ff8c8c;
+  padding-top: 6px;
+  font-size: 14px;
+  text-align: center;
 }
 
 .btn {
   display: inline-block;
   width: 100%;
-  padding: 10px 0;
-  text-align: center;
+  padding: 12px 0;
   border: none;
-  border-radius: 8px;
-  background: #4f46e5;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #6c63ff, #4a47d1);
   color: #fff;
   font-weight: 600;
+  text-align: center;
   cursor: pointer;
-  text-decoration: none;
+  margin-top: 10px;
+  font-size: 16px;
+  transition: .2s;
 }
 
 .btn:hover {
-  background: #4338ca;
-}
-
-.error {
-  color: #dc2626;
-  margin-bottom: 8px;
-  font-size: 14px;
+  transform: translateY(-2px);
+  filter: brightness(1.1);
 }
 
 .hint {
   margin-top: 20px;
   font-size: 13px;
-  color: #555;
+  color: #e5e5e5;
+  text-align: center;
 }
 
-/* Результат BMI */
 .result {
-  margin-top: 20px;
-  padding: 16px;
-  border-radius: 10px;
-  font-size: 16px;
+  margin-top: 10px;
+  margin-bottom: 20px;
+  padding: 18px 20px;
+  border-radius: 16px;
   text-align: center;
   font-weight: 500;
+
+  background: rgba(255, 255, 255, 0.35);
+  border: 2px solid rgba(255,255,255,0.4);
+  backdrop-filter: blur(10px);
+  color: #000;
 }
 
-/* Цвета по категориям */
+.bmi-value {
+  font-size: 40px;
+  font-weight: 700;
+  margin: 8px 0;
+}
+
 .result.underweight {
-  background-color: #e0f2fe; /* голубой */
-  border: 1px solid #0ea5e9;
+  background-color: rgba(224, 242, 254, 0.55);
+  border-color: #0ea5e9;
 }
 
 .result.normal {
-  background-color: #dcfce7; /* зеленый */
-  border: 1px solid #16a34a;
+  background-color: rgba(220, 252, 231, 0.55);
+  border-color: #16a34a;
 }
 
 .result.overweight {
-  background-color: #fef9c3; /* желтый */
-  border: 1px solid #eab308;
+  background-color: rgba(254, 249, 195, 0.55);
+  border-color: #eab308;
 }
 
 .result.obese {
-  background-color: #fee2e2; /* красный */
-  border: 1px solid #ef4444;
+  background-color: rgba(254, 226, 226, 0.55);
+  border-color: #ef4444;
 }
